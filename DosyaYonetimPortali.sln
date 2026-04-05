@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36603.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DosyaYonetimPortali.API", "DosyaYonetimPortali.API\DosyaYonetimPortali.API.csproj", "{B361AF9E-0B27-44B2-A69B-99B1B06B7A77}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DosyaYonetimPortali.MVC", "DosyaYonetimPortali.MVC\DosyaYonetimPortali.MVC.csproj", "{61D513B3-5E1A-406E-9831-CCD342A1253A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B361AF9E-0B27-44B2-A69B-99B1B06B7A77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B361AF9E-0B27-44B2-A69B-99B1B06B7A77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B361AF9E-0B27-44B2-A69B-99B1B06B7A77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B361AF9E-0B27-44B2-A69B-99B1B06B7A77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61D513B3-5E1A-406E-9831-CCD342A1253A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61D513B3-5E1A-406E-9831-CCD342A1253A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61D513B3-5E1A-406E-9831-CCD342A1253A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61D513B3-5E1A-406E-9831-CCD342A1253A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {49B9AD22-938F-4CDE-A06E-2F4BE250857A}
+	EndGlobalSection
+EndGlobal

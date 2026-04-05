@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Dosyalarım";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-files me-2"></i>Dosyalarım</h4>
+    <a href="/Dosya/Yukle" class="btn btn-primary">
+        <i class="bi bi-cloud-upload me-2"></i>Yeni Dosya Yükle
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Dosya Adı</th>
+                        <th>Kategori</th>
+                        <th>Tür</th>
+                        <th>Boyut</th>
+                        <th>Tarih</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.Dosyalar != null && ViewBag.Dosyalar.Count > 0)
+                    {
+                        foreach (var dosya in ViewBag.Dosyalar)
+                        {
+                            <tr>
+                                <td>
+                                    <i class="bi bi-file-earmark me-2 text-primary"></i>
+                                    @dosya.GetProperty("orijinalAd").GetString()
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @dosya.GetProperty("kategoriAd").GetString()
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @dosya.GetProperty("dosyaTipi").GetString()
+                                    </span>
+                                </td>
+                                <td>
+                                    @((dosya.GetProperty("dosyaBoyutu").GetInt64() / 1024.0).ToString("F1")) KB
+                                </td>
+                                <td>
+                                    @DateTime.Parse(dosya.GetProperty("yuklemeTarihi").GetString()).ToString("dd.MM.yyyy HH:mm")
+                                </td>
+                                <td>
+                                    <a href="/Dosya/Indir/@dosya.GetProperty("id").GetInt32()"
+                                       class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-download"></i> İndir
+                                    </a>
+                                    <form method="post" action="/Dosya/Sil/@dosya.GetProperty("id").GetInt32()"
+                                          style="display:inline"
+                                          onsubmit="return confirm('Dosyayı silmek istediğinize emin misiniz?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i> Sil
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                Henüz dosya yüklemediniz
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

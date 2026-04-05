@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Admin Panel";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Admin Panel</h4>
+    <span class="badge bg-danger fs-6"><i class="bi bi-shield-check me-1"></i>Yönetici</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-primary">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0">Toplam Dosya</h6>
+                    <h2 class="mb-0">@ViewBag.ToplamDosya</h2>
+                </div>
+                <i class="bi bi-files" style="font-size:2.5rem;opacity:0.5"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-success">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0">Toplam Kategori</h6>
+                    <h2 class="mb-0">@ViewBag.ToplamKategori</h2>
+                </div>
+                <i class="bi bi-tags" style="font-size:2.5rem;opacity:0.5"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-files me-2"></i>Tüm Dosyalar</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Dosya Adı</th>
+                                <th>Kategori</th>
+                                <th>Boyut</th>
+                                <th>Yükleyen</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.Dosyalar != null && ViewBag.Dosyalar.Count > 0)
+                            {
+                                foreach (var dosya in ViewBag.Dosyalar)
+                                {
+                                    <tr>
+                                        <td>
+                                            <i class="bi bi-file-earmark me-2 text-primary"></i>
+                                            @dosya.GetProperty("orijinalAd").GetString()
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary">
+                                                @dosya.GetProperty("kategoriAd").GetString()
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @((dosya.GetProperty("dosyaBoyutu").GetInt64() / 1024.0).ToString("F1")) KB
+                                        </td>
+                                        <td>@dosya.GetProperty("yukleyenKullanici").GetString()</td>
+                                        <td>
+                                            <form method="post" action="/Admin/Home/DosyaSil/@dosya.GetProperty("id").GetInt32()"
+                                                  style="display:inline"
+                                                  onsubmit="return confirm('Dosyayı silmek istediğinize emin misiniz?')">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                        Henüz dosya yüklenmemiş
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Kategori Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Admin/Home/KategoriEkle">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kategori Adı</label>
+                        <input type="text" name="ad" class="form-control" placeholder="Kategori adı" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Açıklama</label>
+                        <textarea name="aciklama" class="form-control" rows="2" placeholder="Açıklama"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle me-2"></i>Ekle
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-tags me-2"></i>Kategoriler</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @if (ViewBag.Kategoriler != null && ViewBag.Kategoriler.Count > 0)
+                    {
+                        foreach (var kategori in ViewBag.Kategoriler)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="bi bi-tag me-2 text-primary"></i>
+                                    @kategori.GetProperty("ad").GetString()
+                                </span>
+                                <form method="post" action="/Admin/Home/KategoriSil/@kategori.GetProperty("id").GetInt32()"
+                                      style="display:inline"
+                                      onsubmit="return confirm('Kategoriyi silmek istediğinize emin misiniz?')">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-center text-muted py-3">
+                            Henüz kategori eklenmemiş
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

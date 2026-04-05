@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayıt Ol - Dosya Yönetim Portalı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a5f, #0d6efd);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .register-card {
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .register-header {
+            background: #0d6efd;
+            border-radius: 16px 16px 0 0;
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+            .register-header i {
+                font-size: 3rem;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card register-card">
+                    <div class="register-header">
+                        <i class="bi bi-person-plus"></i>
+                        <h4 class="mt-2 mb-0">Yeni Hesap Oluştur</h4>
+                        <p class="mb-0 opacity-75">Hemen üye olun</p>
+                    </div>
+                    <div class="card-body p-4">
+                        @if (ViewBag.Hata != null)
+                        {
+                            <div class="alert alert-danger">
+                                <i class="bi bi-exclamation-circle me-2"></i>@ViewBag.Hata
+                            </div>
+                        }
+                        <form method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Ad Soyad</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" name="adSoyad" class="form-control" placeholder="Ad Soyad" required />
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" name="email" class="form-control" placeholder="ornek@email.com" required />
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Şifre</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" name="password" class="form-control" placeholder="En az 6 karakter" required />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="bi bi-person-check me-2"></i>Kayıt Ol
+                            </button>
+                        </form>
+                        <hr />
+                        <p class="text-center mb-0">
+                            Zaten hesabınız var mı?
+                            <a href="/Auth/Login" class="text-primary fw-semibold">Giriş Yap</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

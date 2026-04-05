@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Dosya Yükle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-cloud-upload me-2"></i>Dosya Yükle</h5>
+            </div>
+            <div class="card-body p-4">
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-circle me-2"></i>@ViewBag.Hata
+                    </div>
+                }
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kategori</label>
+                        <select name="kategoriId" class="form-select" required>
+                            <option value="">Kategori seçiniz...</option>
+                            @if (ViewBag.Kategoriler != null)
+                            {
+                                foreach (var kategori in ViewBag.Kategoriler)
+                                {
+                                    <option value="@kategori.GetProperty("id").GetInt32()">
+                                        @kategori.GetProperty("ad").GetString()
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Dosya</label>
+                        <input type="file" name="dosya" class="form-control" required
+                               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.txt" />
+                        <div class="form-text">
+                            İzin verilen türler: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP, TXT (Max: 50MB)
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-2">
+                            <i class="bi bi-cloud-upload me-2"></i>Yükle
+                        </button>
+                        <a href="/Dosya/Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Geri Dön
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
